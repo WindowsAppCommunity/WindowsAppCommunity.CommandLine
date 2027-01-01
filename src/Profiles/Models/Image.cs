@@ -2,7 +2,7 @@
 using OwlCore.Storage;
 using OwlCore.Storage.System.Net.Http;
 
-namespace WindowsAppCommunity.Sdk.PageGenerator.Models;
+namespace WindowsAppCommunity.Commandline.Profiles.Models;
 
 public record Image(string Url, IFile File)
 {

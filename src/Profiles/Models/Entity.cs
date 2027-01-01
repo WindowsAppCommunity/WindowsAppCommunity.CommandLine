@@ -1,6 +1,6 @@
 ﻿using Markdig;
 
-namespace WindowsAppCommunity.Sdk.PageGenerator.Models;
+namespace WindowsAppCommunity.Commandline.Profiles.Models;
 
 public record Entity
 {
