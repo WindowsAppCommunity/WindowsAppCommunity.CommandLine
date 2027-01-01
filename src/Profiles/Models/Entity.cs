@@ -1,4 +1,6 @@
 ﻿using Markdig;
+using OwlCore.Storage;
+using WindowsAppCommunity.Sdk;
 
 namespace WindowsAppCommunity.Commandline.Profiles.Models;
 
@@ -7,55 +9,55 @@ public record Entity
     /// <summary>
     /// The name of the entity.
     /// </summary>
-    public string Id { get; init; }
+    public required string Id { get; init; }
     
     /// <summary>
     /// The name of the entity.
     /// </summary>
-    public string Name { get; init; }
+    public required string Name { get; init; }
 
     /// <summary>
     /// A description of the entity, rendered as HTML.
     /// </summary>
-    public string DescriptionHtml { get; init; }
+    public required string DescriptionHtml { get; init; }
 
     /// <summary>
     /// An extended description of the entity, rendered as HTML.
     /// </summary>
-    public string ExtendedDescriptionHtml { get; init; }
+    public required string ExtendedDescriptionHtml { get; init; }
 
     /// <summary>
     /// A description of the entity, rendered as plaintext.
     /// </summary>
-    public string DescriptionPlain { get; init; }
+    public required string DescriptionPlain { get; init; }
 
     /// <summary>
     /// An extended description of the entity, rendered as plaintext.
     /// </summary>
-    public string ExtendedDescriptionPlain { get; init; }
+    public required string ExtendedDescriptionPlain { get; init; }
 
     /// <summary>
     /// The extended description of the entity if it exists, otherwise the regular description, rendered as HTML.
     /// </summary>
-    public string LongestDescriptionHtml { get; init; }
+    public required string LongestDescriptionHtml { get; init; }
 
     /// <summary>
     /// The extended description of the entity if it exists, otherwise the regular description, rendered as plaintext.
     /// </summary>
-    public string LongestDescriptionPlain { get; init; }
+    public required string LongestDescriptionPlain { get; init; }
     
     /// <inheritdoc cref="IReadOnlyEntity.Links"/>
-    public List<Link> Links { get; init; }
+    public required List<Link> Links { get; init; }
     
     /// <summary>
     /// The connections associated with this entity.
     /// </summary>
-    public List<Connection> Connections { get; init; }
+    public required List<Connection> Connections { get; init; }
     
     /// <summary>
     /// The image files associated with this entity.
     /// </summary>
-    public List<Image> Images { get; init; }
+    public required List<IFile> Images { get; init; }
 
     public static async Task<Entity> CreateAsync(IReadOnlyEntity sdkEntity, CancellationToken token = default)
     {
@@ -65,7 +67,9 @@ public record Entity
         var extendedDescriptionPlain = Markdown.ToPlainText(sdkEntity.ExtendedDescription);
         var hasExtendedDescription = string.IsNullOrWhiteSpace(extendedDescriptionPlain);
 
-        return new Entity
+        throw new NotImplementedException();
+
+/*         return new Entity
         {
             Id = sdkEntity.Id,
             Name = sdkEntity.Name,
@@ -80,6 +84,6 @@ public record Entity
             Links = sdkEntity.Links.ToList(),
             Connections = await Connection.CreateAsync(sdkEntity.GetConnectionsAsync(token), token),
             Images = await Image.CreateAsync(sdkEntity.GetImageFilesAsync(token), token)
-        };
+        }; */
     }
 }

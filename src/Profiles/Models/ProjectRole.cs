@@ -1,10 +1,12 @@
-﻿namespace WindowsAppCommunity.Commandline.Profiles.Models;
+﻿using WindowsAppCommunity.Sdk;
+
+namespace WindowsAppCommunity.Commandline.Profiles.Models;
 
 public record ProjectRole
 {
-    public Project Project { get; init; }
+    public required Project Project { get; init; }
     
-    public Role Role { get; init; }
+    public required Role Role { get; init; }
 
     public static async Task<ProjectRole> CreateAsync(IReadOnlyProjectRole sdkProjectRole, CancellationToken token = default)
     {

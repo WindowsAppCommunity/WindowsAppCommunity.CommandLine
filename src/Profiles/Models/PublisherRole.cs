@@ -1,10 +1,12 @@
-﻿namespace WindowsAppCommunity.Commandline.Profiles.Models;
+﻿using WindowsAppCommunity.Sdk;
+
+namespace WindowsAppCommunity.Commandline.Profiles.Models;
 
 public record PublisherRole
 {
-    public Publisher Publisher { get; init; }
+    public required Publisher Publisher { get; init; }
     
-    public Role Role { get; init; }
+    public required Role Role { get; init; }
 
     public static async Task<PublisherRole> CreateAsync(IReadOnlyPublisherRole sdkPublisherRole, CancellationToken token = default)
     {

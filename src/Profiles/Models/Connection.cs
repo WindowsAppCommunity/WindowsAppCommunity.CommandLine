@@ -1,4 +1,6 @@
-﻿namespace WindowsAppCommunity.Commandline.Profiles.Models;
+﻿using WindowsAppCommunity.Sdk;
+
+namespace WindowsAppCommunity.Commandline.Profiles.Models;
 
 public record Connection(string Id, string Value)
 {

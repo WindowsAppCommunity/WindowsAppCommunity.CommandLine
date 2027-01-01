@@ -1,13 +1,15 @@
-﻿namespace WindowsAppCommunity.Commandline.Profiles.Models;
+﻿using WindowsAppCommunity.Sdk;
+
+namespace WindowsAppCommunity.Commandline.Profiles.Models;
 
 public record Project
 {
     // TODO: Complete project model
-    public Entity Entity { get; init; } 
+    public required Entity Entity { get; init; } 
     
-    public string Category { get; init; }
+    public required string Category { get; init; }
     
-    public string Url { get; init; }
+    public required string Url { get; init; }
     
     public static async Task<Project> CreateAsync(IReadOnlyProject sdkProject, CancellationToken token = default)
     {

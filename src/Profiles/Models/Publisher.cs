@@ -1,9 +1,11 @@
-﻿namespace WindowsAppCommunity.Commandline.Profiles.Models;
+﻿using WindowsAppCommunity.Sdk;
+
+namespace WindowsAppCommunity.Commandline.Profiles.Models;
 
 public record Publisher
 {
     // TODO: Complete publisher model
-    public Entity Entity { get; init; }
+    public required Entity Entity { get; init; }
 
     public static async Task<Publisher> CreateAsync(IReadOnlyPublisher publisher, CancellationToken token = default)
     {
