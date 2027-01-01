@@ -12,7 +12,7 @@ public class EntityForgetMeCommand : Command
     public EntityForgetMeCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<bool?> forgetMeOption)
         : base("forget-me", "Manages the forget me setting of the User.")
     {
-        AddCommand(new GetEntityForgetMeCommand(config, repoOption, idOption));
-        AddCommand(new SetEntityForgetMeCommand(config, repoOption, idOption, forgetMeOption));
+        this.Subcommands.Add(new GetEntityForgetMeCommand(config, repoOption, idOption));
+        this.Subcommands.Add(new SetEntityForgetMeCommand(config, repoOption, idOption, forgetMeOption));
     }
 }

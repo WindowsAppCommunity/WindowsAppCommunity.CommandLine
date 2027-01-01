@@ -18,8 +18,8 @@ namespace WindowsAppCommunity.CommandLine.Publisher
             : base("list", "Lists WACSDK publishers from a repository.")
         {
             Config = config;
-            AddOption(idOption);
-            this.SetHandler(InvokeAsync, idOption);
+            this.Options.Add(idOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(idOption)));
         }
 
         /// <summary>

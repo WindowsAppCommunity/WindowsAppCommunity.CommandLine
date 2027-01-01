@@ -16,16 +16,15 @@ namespace WindowsAppCommunity.CommandLine.Publisher
         public WacsdkPublisherDeleteCommand(WacsdkCommandConfig config, Option<string> repoOption)
             : base(name: "delete", description: "Deletes a publisher.")
         {
-            var publisherIdOption = new Option<string>(
-                name: "--publisher-id",
-                description: "The ID of the publisher to delete.")
+            var publisherIdOption = new Option<string>("--publisher-id")
             {
-                IsRequired = true
+                Description = "The ID of the publisher to delete.",
+                Required = true
             };
 
-            AddOption(repoOption);
-            AddOption(publisherIdOption);
-            this.SetHandler(InvokeAsync, repoOption, publisherIdOption);
+            this.Options.Add(repoOption);
+            this.Options.Add(publisherIdOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(publisherIdOption)));
 
             Config = config;
         }

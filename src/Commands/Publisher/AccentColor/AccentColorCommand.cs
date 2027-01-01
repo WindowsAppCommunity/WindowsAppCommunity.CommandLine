@@ -13,7 +13,7 @@ public class AccentColorCommand : Command
     public AccentColorCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> valueOption)
         : base("accent-color", "Manages the accent color of the Publisher.")
     {
-        AddCommand(new GetAccentColorCommand(config, repoOption, idOption));
-        AddCommand(new SetAccentColorCommand(config, repoOption, idOption, valueOption));
+        this.Subcommands.Add(new GetAccentColorCommand(config, repoOption, idOption));
+        this.Subcommands.Add(new SetAccentColorCommand(config, repoOption, idOption, valueOption));
     }
 }

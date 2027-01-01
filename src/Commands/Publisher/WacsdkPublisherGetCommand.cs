@@ -19,16 +19,16 @@ namespace WindowsAppCommunity.CommandLine.Publisher
             : base("get", "Gets publishers from a WACSDK repository.")
         {
             Config = config;
-            var publisherIdOption = new Option<string>(
-                name: "--publisher-id",
-                description: "The ID of the publisher to get.")
+            var publisherIdOption = new Option<string>("--publisher-id")
             {
-                IsRequired = true
+                Description = "The ID of the publisher to get.",
+                Required = true
             };
 
-            AddOption(repoOption);
-            AddOption(publisherIdOption);
-            this.SetHandler(InvokeAsync, repoOption, publisherIdOption);
+
+            Options.Add(repoOption);
+            Options.Add(publisherIdOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(publisherIdOption)));
         }
 
         /// <summary>

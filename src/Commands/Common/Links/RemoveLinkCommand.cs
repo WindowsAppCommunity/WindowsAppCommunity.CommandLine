@@ -15,11 +15,11 @@ public abstract class RemoveLinkCommand : Command
     public RemoveLinkCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> linkIdOption)
         : base("remove", $"Removes a link from the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(linkIdOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(linkIdOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, linkIdOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(linkIdOption)));
         this.Config = config;
     }
 

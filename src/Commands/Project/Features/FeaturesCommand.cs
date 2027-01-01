@@ -13,8 +13,8 @@ public class FeaturesCommand : Command
     public FeaturesCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> projectIdOption, Option<string> featureOption)
         : base("features", "Features get, add and remove commands.")
     {
-        AddCommand(new GetFeaturesCommand(config, repoOption, projectIdOption));
-        AddCommand(new AddFeatureCommand(config, repoOption, projectIdOption, featureOption));
-        AddCommand(new RemoveFeatureCommand(config, repoOption, projectIdOption, featureOption));
+        this.Subcommands.Add(new GetFeaturesCommand(config, repoOption, projectIdOption));
+        this.Subcommands.Add(new AddFeatureCommand(config, repoOption, projectIdOption, featureOption));
+        this.Subcommands.Add(new RemoveFeatureCommand(config, repoOption, projectIdOption, featureOption));
     }
 }

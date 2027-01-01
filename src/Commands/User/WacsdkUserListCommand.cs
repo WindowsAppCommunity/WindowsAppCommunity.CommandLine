@@ -17,8 +17,8 @@ namespace WindowsAppCommunity.CommandLine.User
         public WacsdkUserListCommand(WacsdkCommandConfig config, Option<string> idOption)
             : base("list", "Lists WACSDK users from a repository.")
         {
-            AddOption(idOption);
-            this.SetHandler(InvokeAsync, idOption);
+            this.Options.Add(idOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(idOption)));
 
             Config = config;
         }

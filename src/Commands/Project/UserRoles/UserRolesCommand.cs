@@ -13,8 +13,8 @@ public class UserRolesCommand : Command
     public UserRolesCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> userIdOption, Option<string> roleIdOption, Option<string> roleNameOption, Option<string> roleDescriptionOption)
         : base("users", "Manages the user roles of the Project.")
     {
-        AddCommand(new GetUserRolesCommands(config, repoOption, idOption));
-        AddCommand(new AddUserRoleCommand(config, repoOption, idOption, userIdOption, roleIdOption, roleNameOption, roleDescriptionOption));
-        AddCommand(new RemoveUserRoleCommand(config, repoOption, idOption, userIdOption));
+        this.Subcommands.Add(new GetUserRolesCommands(config, repoOption, idOption));
+        this.Subcommands.Add(new AddUserRoleCommand(config, repoOption, idOption, userIdOption, roleIdOption, roleNameOption, roleDescriptionOption));
+        this.Subcommands.Add(new RemoveUserRoleCommand(config, repoOption, idOption, userIdOption));
     }
 }

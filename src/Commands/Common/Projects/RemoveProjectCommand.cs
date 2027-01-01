@@ -15,11 +15,11 @@ public abstract class RemoveProjectCommand : Command
     public RemoveProjectCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> projectIdOption)
         : base("remove", $"Removes a project from the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(projectIdOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(projectIdOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, projectIdOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(projectIdOption)));
         this.Config = config;
     }
 

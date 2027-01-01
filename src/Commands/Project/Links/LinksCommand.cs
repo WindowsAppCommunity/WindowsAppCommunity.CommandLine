@@ -13,8 +13,8 @@ public class LinksCommand : Command
     public LinksCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> linkIdOption, Option<string> nameOption, Option<string> urlOption, Option<string> descriptionOption)
         : base("links", "Manages the links of the Project.")
     {
-        AddCommand(new GetLinkCommand(config, repoOption, idOption));
-        AddCommand(new AddLinkCommand(config, repoOption, idOption, linkIdOption, nameOption, urlOption, descriptionOption));
-        AddCommand(new RemoveLinkCommand(config, repoOption, idOption, linkIdOption));
+        this.Subcommands.Add(new GetLinkCommand(config, repoOption, idOption));
+        this.Subcommands.Add(new AddLinkCommand(config, repoOption, idOption, linkIdOption, nameOption, urlOption, descriptionOption));
+        this.Subcommands.Add(new RemoveLinkCommand(config, repoOption, idOption, linkIdOption));
     }
 }

@@ -18,17 +18,16 @@ namespace WindowsAppCommunity.CommandLine.User
         public WacsdkUserGetCommand(WacsdkCommandConfig config, Option<string> repoOption)
             : base("get", "Gets users from a WACSDK repository.")
         {
-            var userIdOption = new Option<string>(
-                name: "--user-id",
-                description: "The ID of the user to get.")
+            var userIdOption = new Option<string>("--user-id")
             {
-                IsRequired = true
+                Description = "The ID of the user to get.",
+                Required = true
             };
 
-            AddOption(repoOption);
-            AddOption(userIdOption);
+            this.Options.Add(repoOption);
+            this.Options.Add(userIdOption);
 
-            this.SetHandler(InvokeAsync, repoOption, userIdOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(userIdOption)));
 
             Config = config;
         }

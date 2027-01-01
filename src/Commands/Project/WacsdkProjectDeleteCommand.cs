@@ -16,16 +16,15 @@ namespace WindowsAppCommunity.CommandLine.Project
         public WacsdkProjectDeleteCommand(WacsdkCommandConfig config, Option<string> repoOption)
             : base(name: "delete", description: "Deletes a project.")
         {
-            var projectIdOption = new Option<string>(
-                name: "--project-id",
-                description: "The ID of the project to delete.")
+            var projectIdOption = new Option<string>("--project-id")
             {
-                IsRequired = true
+                Description = "The ID of the project to delete.",
+                Required = true,
             };
 
-            AddOption(repoOption);
-            AddOption(projectIdOption);
-            this.SetHandler(InvokeAsync, repoOption, projectIdOption);
+            this.Options.Add(repoOption);
+            this.Options.Add(projectIdOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(projectIdOption)));
 
             Config = config;
         }

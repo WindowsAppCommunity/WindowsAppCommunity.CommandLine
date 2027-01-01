@@ -17,11 +17,11 @@ public class SetPublisherCommand : Command
     public SetPublisherCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> publisherIdOption)
         : base("set", "Sets the publisher for the project.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(publisherIdOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(publisherIdOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, publisherIdOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(publisherIdOption)));
         this.Config = config;
     }
 

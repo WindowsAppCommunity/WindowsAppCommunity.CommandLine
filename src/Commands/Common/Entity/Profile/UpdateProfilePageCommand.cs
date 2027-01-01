@@ -18,12 +18,12 @@ public abstract class UpdateProfilePageCommand<TEntity> : Command
     public UpdateProfilePageCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> templatePathOption, Option<string> outputFileNameOption)
         : base("page", $"Regenerates the static profile page for {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(templatePathOption);
-        AddOption(outputFileNameOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(templatePathOption);
+        this.Options.Add(outputFileNameOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, templatePathOption, outputFileNameOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(templatePathOption), x.GetRequiredValue(outputFileNameOption)));
         this.Config = config;
     }
 

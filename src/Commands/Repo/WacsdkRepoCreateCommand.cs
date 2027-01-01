@@ -16,8 +16,8 @@ namespace WindowsAppCommunity.CommandLine.Repo
             : base("create", "Creates a WACSDK repository.")
         {
             Config = config;
-            AddOption(idOption);
-            this.SetHandler(InvokeAsync, idOption);
+            this.Options.Add(idOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(idOption)));
         }
 
         public WacsdkCommandConfig Config { get; }

@@ -17,11 +17,11 @@ public class SetCategoryCommand : Command
     public SetCategoryCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> categoryOption)
         : base("set", "Sets the category for the project.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(categoryOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(categoryOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, categoryOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(categoryOption)));
         this.Config = config;
     }
 

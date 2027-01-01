@@ -26,7 +26,7 @@ public class WacsdkProjectCommands : Command
     public WacsdkProjectCommands(WacsdkCommandConfig config, Option<string> repoOption)
         : base("project", "Manages projects in a WACSDK repository.")
     {
-        var projectIdOption = new Option<string>("--project-id", "The ID of the project.") { IsRequired = true };
+        var projectIdOption = new Option<string>("--project-id", "The ID of the project.") { Required = true };
         var valueOption = new Option<string>("--value", "The value to set.");
         var boolValueOption = new Option<bool>("--value", "The boolean value to set.");
         var nullableBoolValueOption = new Option<bool?>("--value", "The nullable boolean value to set.");
@@ -34,7 +34,7 @@ public class WacsdkProjectCommands : Command
         var connectionValueOption = new Option<string>("--connection-value", "The value of the connection.");
         var imagePathOption = new Option<string>("--image-path", "The path to the image file.");
         var imageNameOption = new Option<string?>("--image-name", "Optional custom name for the image. If not provided, the id of the given image will be used.");
-        var requiredImageIdOption = new Option<string>("--image-id", "The ID of the image to remove.") { IsRequired = true };
+        var requiredImageIdOption = new Option<string>("--image-id", "The ID of the image to remove.") { Required = true };
         var optionalImageIdOption = new Option<string?>("--image-id", "The ID of the image to add. If not provided, the id of the given image will be used.");
         var linkIdOption = new Option<string>("--link-id", "The ID of the link.");
         var nameOption = new Option<string>("--name", "The name of the entity.");
@@ -50,28 +50,28 @@ public class WacsdkProjectCommands : Command
         var publisherIdOption = new Option<string>("--publisher-id", "The publisher ID.");
 
         // Add high-level project operations
-        AddCommand(new WacsdkProjectGetCommand(config, repoOption));
-        AddCommand(new WacsdkProjectCreateCommand(config, repoOption, nameOption, descriptionOption));
-        AddCommand(new WacsdkProjectListCommand(config, repoOption));
-        AddCommand(new WacsdkProjectDeleteCommand(config, repoOption));
+        this.Subcommands.Add(new WacsdkProjectGetCommand(config, repoOption));
+        this.Subcommands.Add(new WacsdkProjectCreateCommand(config, repoOption, nameOption, descriptionOption));
+        this.Subcommands.Add(new WacsdkProjectListCommand(config, repoOption));
+        this.Subcommands.Add(new WacsdkProjectDeleteCommand(config, repoOption));
 
         // Add entity property management commands
-        AddCommand(new EntityNameCommand(config, repoOption, projectIdOption, valueOption));
-        AddCommand(new EntityDescription(config, repoOption, projectIdOption, valueOption));
-        AddCommand(new EntityExtendedDescription(config, repoOption, projectIdOption, valueOption));
-        AddCommand(new EntityIsUnlistedCommand(config, repoOption, projectIdOption, boolValueOption));
-        AddCommand(new EntityForgetMeCommand(config, repoOption, projectIdOption, nullableBoolValueOption));
+        this.Subcommands.Add(new EntityNameCommand(config, repoOption, projectIdOption, valueOption));
+        this.Subcommands.Add(new EntityDescription(config, repoOption, projectIdOption, valueOption));
+        this.Subcommands.Add(new EntityExtendedDescription(config, repoOption, projectIdOption, valueOption));
+        this.Subcommands.Add(new EntityIsUnlistedCommand(config, repoOption, projectIdOption, boolValueOption));
+        this.Subcommands.Add(new EntityForgetMeCommand(config, repoOption, projectIdOption, nullableBoolValueOption));
 
         // Add collection management commands
-        AddCommand(new ConnectionsCommand(config, repoOption, projectIdOption, connectionIdOption, connectionValueOption));
-        AddCommand(new EntityImagesCommand(config, repoOption, projectIdOption, imagePathOption, optionalImageIdOption, requiredImageIdOption, imageNameOption));
-        AddCommand(new LinksCommand(config, repoOption, projectIdOption, linkIdOption, nameOption, urlOption, descriptionOption));
-        AddCommand(new UserRolesCommand(config, repoOption, projectIdOption, userIdOption, roleIdOption, roleNameOption, roleDescriptionOption));
-        AddCommand(new AccentColorCommand(config, repoOption, projectIdOption, colorOption));
+        this.Subcommands.Add(new ConnectionsCommand(config, repoOption, projectIdOption, connectionIdOption, connectionValueOption));
+        this.Subcommands.Add(new EntityImagesCommand(config, repoOption, projectIdOption, imagePathOption, optionalImageIdOption, requiredImageIdOption, imageNameOption));
+        this.Subcommands.Add(new LinksCommand(config, repoOption, projectIdOption, linkIdOption, nameOption, urlOption, descriptionOption));
+        this.Subcommands.Add(new UserRolesCommand(config, repoOption, projectIdOption, userIdOption, roleIdOption, roleNameOption, roleDescriptionOption));
+        this.Subcommands.Add(new AccentColorCommand(config, repoOption, projectIdOption, colorOption));
 
         // Add project-specific commands
-        AddCommand(new CategoryCommand(config, repoOption, projectIdOption, categoryOption));
-        AddCommand(new FeaturesCommand(config, repoOption, projectIdOption, featureOption));
-        AddCommand(new PublisherCommand(config, repoOption, projectIdOption, publisherIdOption));
+        this.Subcommands.Add(new CategoryCommand(config, repoOption, projectIdOption, categoryOption));
+        this.Subcommands.Add(new FeaturesCommand(config, repoOption, projectIdOption, featureOption));
+        this.Subcommands.Add(new PublisherCommand(config, repoOption, projectIdOption, publisherIdOption));
     }
 }

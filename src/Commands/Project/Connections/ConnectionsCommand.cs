@@ -13,8 +13,8 @@ public class ConnectionsCommand : Command
     public ConnectionsCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> connectionIdOption, Option<string> connectionValueOption)
         : base("connections", "Manages the connections of the Project.")
     {
-        AddCommand(new GetConnectionsCommand(config, repoOption, idOption));
-        AddCommand(new AddConnectionCommand(config, repoOption, idOption, connectionIdOption, connectionValueOption));
-        AddCommand(new RemoveConnectionCommand(config, repoOption, idOption, connectionIdOption));
+        this.Subcommands.Add(new GetConnectionsCommand(config, repoOption, idOption));
+        this.Subcommands.Add(new AddConnectionCommand(config, repoOption, idOption, connectionIdOption, connectionValueOption));
+        this.Subcommands.Add(new RemoveConnectionCommand(config, repoOption, idOption, connectionIdOption));
     }
 }

@@ -16,17 +16,16 @@ namespace WindowsAppCommunity.CommandLine.User
         public WacsdkUserDeleteCommand(WacsdkCommandConfig config, Option<string> repoOption)
             : base(name: "delete", description: "Deletes a user.")
         {
-            var userIdOption = new Option<string>(
-                name: "--user-id",
-                description: "The ID of the user to delete.")
+            var userIdOption = new Option<string>("--user-id")
             {
-                IsRequired = true
+                Description = "The ID of the user to delete.",
+                Required = true
             };
 
-            AddOption(repoOption);
-            AddOption(userIdOption);
+            this.Options.Add(repoOption);
+            this.Options.Add(userIdOption);
 
-            this.SetHandler(InvokeAsync, repoOption, userIdOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(userIdOption)));
 
             Config = config;
         }

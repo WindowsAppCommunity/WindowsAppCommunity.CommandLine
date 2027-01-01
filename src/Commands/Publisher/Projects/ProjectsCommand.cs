@@ -14,8 +14,8 @@ public class ProjectsCommand : Command
     public ProjectsCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> projectIdOption)
         : base("projects", "Manages the projects of the Publisher.")
     {
-        AddCommand(new GetProjectsCommands(config, repoOption, idOption));
-        AddCommand(new AddProjectCommand(config, repoOption, idOption, projectIdOption));
-        AddCommand(new RemoveProjectCommand(config, repoOption, idOption, projectIdOption));
+        this.Subcommands.Add(new GetProjectsCommands(config, repoOption, idOption));
+        this.Subcommands.Add(new AddProjectCommand(config, repoOption, idOption, projectIdOption));
+        this.Subcommands.Add(new RemoveProjectCommand(config, repoOption, idOption, projectIdOption));
     }
 }

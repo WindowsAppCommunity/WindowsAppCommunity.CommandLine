@@ -17,11 +17,11 @@ public class RemoveFeatureCommand : Command
     public RemoveFeatureCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> featureOption)
         : base("remove", "Removes a feature from the project.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(featureOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(featureOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, featureOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(featureOption)));
         this.Config = config;
     }
 

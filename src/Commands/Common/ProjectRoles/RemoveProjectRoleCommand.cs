@@ -16,11 +16,11 @@ public abstract class RemoveProjectRoleCommand : Command
     public RemoveProjectRoleCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> projectRoleIdOption)
         : base("remove", $"Removes a project role from the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(projectRoleIdOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(projectRoleIdOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, projectRoleIdOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(projectRoleIdOption)));
         this.Config = config;
     }
 

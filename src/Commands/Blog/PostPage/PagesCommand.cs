@@ -25,39 +25,41 @@ namespace WindowsAppCommunity.CommandLine.Blog.PostPage
         {
             // Define CLI options
             var markdownFolderOption = new Option<string>(
-                name: "--markdown-folder",
-                description: "Path to folder containing markdown files to transform")
+                name: "--markdown-folder")
             {
-                IsRequired = true
+                Required = true,
+                Description = "Path to folder containing markdown files to transform"
             };
 
             var templateOption = new Option<string>(
-                name: "--template",
-                description: "Path to template file or folder")
+                name: "--template")
             {
-                IsRequired = true
+                Description = "Path to template file or folder",
+                Required = true
             };
 
             var outputOption = new Option<string>(
-                name: "--output",
-                description: "Path to output destination folder")
+                name: "--output")
             {
-                IsRequired = true
+                Description = "Path to output destination folder",
+                Required = true
             };
 
             var templateFileNameOption = new Option<string?>(
-                name: "--template-file-name",
-                description: "Template file name when --template is folder (optional, defaults to 'template.html')",
-                getDefaultValue: () => null);
+                name: "--template-file-name")
+            {
+                Description = "Template file name when --template is folder (optional, defaults to 'template.html')",
+                DefaultValueFactory = (x) => null,
+            };
 
             // Register options
-            AddOption(markdownFolderOption);
-            AddOption(templateOption);
-            AddOption(outputOption);
-            AddOption(templateFileNameOption);
+            Options.Add(markdownFolderOption);
+            Options.Add(templateOption);
+            Options.Add(outputOption);
+            Options.Add(templateFileNameOption);
 
             // Set handler with option parameters
-            this.SetHandler(ExecuteAsync, markdownFolderOption, templateOption, outputOption, templateFileNameOption);
+            this.SetAction(x => ExecuteAsync(x.GetRequiredValue(markdownFolderOption), x.GetRequiredValue(templateOption), x.GetRequiredValue(outputOption), x.GetValue(templateFileNameOption)));
         }
 
         /// <summary>
@@ -69,7 +71,7 @@ namespace WindowsAppCommunity.CommandLine.Blog.PostPage
         /// <param name="outputPath">Path to output destination folder</param>
         /// <param name="templateFileName">Template file name when template is folder (optional)</param>
         /// <returns>Exit code (0 = success, non-zero = error)</returns>
-        private async Task<int> ExecuteAsync(
+        public async Task<int> ExecuteAsync(
             string markdownFolderPath,
             string templatePath,
             string outputPath,

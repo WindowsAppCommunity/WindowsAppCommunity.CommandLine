@@ -15,12 +15,12 @@ public abstract class AddConnectionCommand : Command
     public AddConnectionCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> connectionIdOption, Option<string> connectionValueOption)
         : base("add", $"Adds a connection to the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(connectionIdOption);
-        AddOption(connectionValueOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(connectionIdOption);
+        this.Options.Add(connectionValueOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, connectionIdOption, connectionValueOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(connectionIdOption), x.GetRequiredValue(connectionValueOption)));
         this.Config = config;
     }
 

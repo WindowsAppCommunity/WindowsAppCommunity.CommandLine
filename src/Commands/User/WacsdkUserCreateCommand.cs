@@ -18,17 +18,18 @@ namespace WindowsAppCommunity.CommandLine.User
         public WacsdkUserCreateCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> nameOption, Option<string> descriptionOption)
             : base(name: "create", description: "Creates a new user.")
         {
-            var knownIdOption = new Option<string>(
-                name: "--known-id",
-                () => Guid.NewGuid().ToString(),
-                description: "A known ID of the user to create.");
+            var knownIdOption = new Option<string>("--known-id")
+            {
+                DefaultValueFactory = _ => Guid.NewGuid().ToString(),
+                Description = "A known ID of the user to create."
+            };
 
-            AddOption(nameOption);
-            AddOption(descriptionOption);
-            AddOption(repoOption);
-            AddOption(knownIdOption);
+            this.Options.Add(nameOption);
+            this.Options.Add(descriptionOption);
+            this.Options.Add(repoOption);
+            this.Options.Add(knownIdOption);
 
-            this.SetHandler(InvokeAsync, repoOption, knownIdOption, nameOption, descriptionOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(knownIdOption), x.GetRequiredValue(nameOption), x.GetRequiredValue(descriptionOption)));
 
             Config = config;
         }

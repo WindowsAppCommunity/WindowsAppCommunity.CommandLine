@@ -14,16 +14,16 @@ namespace WindowsAppCommunity.CommandLine.Repo
             : base("repo", "Manage WACSDK repositories.")
         {
             var idOption = new Option<string>(
-                name: "--id",
-                description: "The ID of the repository.")
+                name: "--id")
             {
-                IsRequired = true,
+                Description = "The ID of the repository.",
+                Required = true,
             };
 
-            AddCommand(new WacsdkRepoListCommand(config));
-            AddCommand(new WacsdkRepoGetCommand(config, idOption));
-            AddCommand(new WacsdkRepoCreateCommand(config, idOption));
-            AddCommand(new WacsdkRepoDeleteCommand(config, idOption));
+            this.Subcommands.Add(new WacsdkRepoListCommand(config));
+            this.Subcommands.Add(new WacsdkRepoGetCommand(config, idOption));
+            this.Subcommands.Add(new WacsdkRepoCreateCommand(config, idOption));
+            this.Subcommands.Add(new WacsdkRepoDeleteCommand(config, idOption));
         }
     }
 }

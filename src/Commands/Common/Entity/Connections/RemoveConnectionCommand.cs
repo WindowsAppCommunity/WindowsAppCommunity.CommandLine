@@ -15,11 +15,11 @@ public abstract class RemoveConnectionCommand : Command
     public RemoveConnectionCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> connectionIdOption)
         : base("remove", $"Removes a connection from the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(connectionIdOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(connectionIdOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, connectionIdOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(connectionIdOption)));
         this.Config = config;
     }
 

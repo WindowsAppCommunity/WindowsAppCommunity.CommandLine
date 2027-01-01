@@ -16,14 +16,14 @@ public abstract class AddPublisherRoleCommand : Command
     public AddPublisherRoleCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> publisherIdOption, Option<string> roleIdOption, Option<string> roleNameOption, Option<string> roleDescriptionOption)
         : base("add", $"Adds a publisher role to the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(publisherIdOption);
-        AddOption(roleIdOption);
-        AddOption(roleNameOption);
-        AddOption(roleDescriptionOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(publisherIdOption);
+        this.Options.Add(roleIdOption);
+        this.Options.Add(roleNameOption);
+        this.Options.Add(roleDescriptionOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, publisherIdOption, roleIdOption, roleNameOption, roleDescriptionOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(publisherIdOption), x.GetRequiredValue(roleIdOption), x.GetRequiredValue(roleNameOption), x.GetRequiredValue(roleDescriptionOption)));
         this.Config = config;
     }
 

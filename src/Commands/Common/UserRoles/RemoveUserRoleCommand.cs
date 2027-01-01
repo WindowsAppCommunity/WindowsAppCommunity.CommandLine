@@ -16,11 +16,11 @@ public abstract class RemoveUserRoleCommand : Command
     public RemoveUserRoleCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> userIdOption)
         : base("remove", $"Removes a user role from the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(userIdOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(userIdOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, userIdOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(userIdOption)));
         this.Config = config;
     }
 

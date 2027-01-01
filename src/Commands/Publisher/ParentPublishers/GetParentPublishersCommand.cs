@@ -17,10 +17,10 @@ public class GetParentPublishersCommand : Command
     public GetParentPublishersCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption)
         : base("get", "Gets the parent publishers of the Publisher.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption)));
         this.Config = config;
     }
 

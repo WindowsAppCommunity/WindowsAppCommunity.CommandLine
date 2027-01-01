@@ -16,18 +16,18 @@ public class WacsdkCommand : Command
     /// </summary>
     public WacsdkCommand(WacsdkCommandConfig config) : base("wacsdk", "Commands for interacting with the Windows App Community SDK.")
     {
-        AddCommand(new WacsdkRepoCommands(config));
+        this.Subcommands.Add(new WacsdkRepoCommands(config));
 
         var repoOption = new Option<string>(
-            name: "--repo-id",
-            () => "default",
-            description: "The ID of the WACSDK repository.")
+            name: "--repo-id")
         {
-            IsRequired = true,
+            Required = true,
+            Description = "The ID of the WACSDK repository.",
+            DefaultValueFactory = x => "default",
         };
 
-        AddCommand(new WacsdkUserCommands(config, repoOption));
-        AddCommand(new WacsdkProjectCommands(config, repoOption));
-        AddCommand(new WacsdkPublisherCommands(config, repoOption));
+        this.Subcommands.Add(new WacsdkUserCommands(config, repoOption));
+        this.Subcommands.Add(new WacsdkProjectCommands(config, repoOption));
+        this.Subcommands.Add(new WacsdkPublisherCommands(config, repoOption));
     }
 }

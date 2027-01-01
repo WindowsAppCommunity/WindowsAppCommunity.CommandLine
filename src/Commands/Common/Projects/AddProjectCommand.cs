@@ -15,11 +15,11 @@ public abstract class AddProjectCommand : Command
     public AddProjectCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> projectIdOption)
         : base("add", $"Adds a project to the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(projectIdOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(projectIdOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, projectIdOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(projectIdOption)));
         this.Config = config;
     }
 

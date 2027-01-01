@@ -13,10 +13,10 @@ public class PublisherCommand : Command
     public PublisherCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> projectIdOption, Option<string> publisherIdOption)
         : base("publisher", "Publisher get and set commands.")
     {
-        this.SetHandler(InvokeAsync);
+        this.SetAction(_ => InvokeAsync());
 
-        AddCommand(new GetPublisherCommand(config, repoOption, projectIdOption));
-        AddCommand(new SetPublisherCommand(config, repoOption, projectIdOption, publisherIdOption));
+        this.Subcommands.Add(new GetPublisherCommand(config, repoOption, projectIdOption));
+        this.Subcommands.Add(new SetPublisherCommand(config, repoOption, projectIdOption, publisherIdOption));
     }
 
     public async Task InvokeAsync()

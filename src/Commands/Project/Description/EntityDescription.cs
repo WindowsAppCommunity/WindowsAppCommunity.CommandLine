@@ -13,7 +13,7 @@ public class EntityDescription : Command
     public EntityDescription(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> valueOption)
         : base("description", "Manages the description of the Project.")
     {
-        AddCommand(new GetEntityDescriptionCommand(config, repoOption, idOption));
-        AddCommand(new SetEntityDescriptionCommand(config, repoOption, idOption, valueOption));
+        this.Subcommands.Add(new GetEntityDescriptionCommand(config, repoOption, idOption));
+        this.Subcommands.Add(new SetEntityDescriptionCommand(config, repoOption, idOption, valueOption));
     }
 }

@@ -13,7 +13,7 @@ public class EntityNameCommand : Command
     public EntityNameCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> valueOption)
         : base("name", "Manages the name of the User.")
     {
-        AddCommand(new GetEntityNameCommand(config, repoOption, idOption));
-        AddCommand(new SetEntityNameCommand(config, repoOption, idOption, valueOption));
+        this.Subcommands.Add(new GetEntityNameCommand(config, repoOption, idOption));
+        this.Subcommands.Add(new SetEntityNameCommand(config, repoOption, idOption, valueOption));
     }
 }

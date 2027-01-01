@@ -13,7 +13,7 @@ public class EntityForgetMeCommand : Command
     public EntityForgetMeCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<bool?> valueOption)
         : base("forgetme", "Manages the forget me status of the Publisher.")
     {
-        AddCommand(new GetEntityForgetMeCommand(config, repoOption, idOption));
-        AddCommand(new SetEntityForgetMeCommand(config, repoOption, idOption, valueOption));
+        this.Subcommands.Add(new GetEntityForgetMeCommand(config, repoOption, idOption));
+        this.Subcommands.Add(new SetEntityForgetMeCommand(config, repoOption, idOption, valueOption));
     }
 }

@@ -12,7 +12,7 @@ public class CategoryCommand : Command
     public CategoryCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> projectIdOption, Option<string> categoryOption)
         : base("category", "Category get and set commands.")
     {
-        AddCommand(new GetCategoryCommand(config, repoOption, projectIdOption));
-        AddCommand(new SetCategoryCommand(config, repoOption, projectIdOption, categoryOption));
+        this.Subcommands.Add(new GetCategoryCommand(config, repoOption, projectIdOption));
+        this.Subcommands.Add(new SetCategoryCommand(config, repoOption, projectIdOption, categoryOption));
     }
 }

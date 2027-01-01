@@ -27,10 +27,7 @@ public class BlogCommandMaterializationTests
             await File.WriteAllTextAsync(Path.Combine(templateFolder, "images", "logo.png"), "logo");
             await File.WriteAllTextAsync(Path.Combine(templateFolder, "images", "og-image.png"), "og-image");
 
-            var exitCode = await new PageCommand().InvokeAsync([
-                "--markdown", markdownPath,
-                "--template", templateFolder,
-                "--output", outputFolder]);
+            var exitCode = await new PageCommand().ExecuteAsync(markdownPath, templateFolder, outputFolder, null);
 
             var pageOutputFolder = Path.Combine(outputFolder, "post");
 
@@ -70,10 +67,11 @@ public class BlogCommandMaterializationTests
             await File.WriteAllTextAsync(Path.Combine(templateFolder, "styles.css"), "body { color: black; }");
             await File.WriteAllTextAsync(Path.Combine(templateFolder, "images", "template-logo.png"), "logo");
 
-            var exitCode = await new PagesCommand().InvokeAsync([
-                "--markdown-folder", sourceFolder,
-                "--template", templateFolder,
-                "--output", outputFolder]);
+            var exitCode = await new PagesCommand().ExecuteAsync(
+                sourceFolder,
+                templateFolder,
+                outputFolder,
+                null);
 
             var pageOutputFolder = Path.Combine(outputFolder, "page1");
 
@@ -111,10 +109,11 @@ public class BlogCommandMaterializationTests
             await File.WriteAllTextAsync(Path.Combine(sourceFolder, "sub", "page3.md"), "---\ntitle: Page 3\n---\n\n[Page 1](../page1.md)");
             await File.WriteAllTextAsync(Path.Combine(templateFolder, "template.html"), "<html><body>{{ body }}</body></html>");
 
-            var exitCode = await new PagesCommand().InvokeAsync([
-                "--markdown-folder", sourceFolder,
-                "--template", templateFolder,
-                "--output", outputFolder]);
+            var exitCode = await new PagesCommand().ExecuteAsync(
+                sourceFolder,
+                templateFolder,
+                outputFolder,
+                null);
 
             var page1Html = await File.ReadAllTextAsync(Path.Combine(outputFolder, "page1", "index.html"));
             var page2Html = await File.ReadAllTextAsync(Path.Combine(outputFolder, "page2", "index.html"));
@@ -157,10 +156,11 @@ public class BlogCommandMaterializationTests
             await File.WriteAllTextAsync(Path.Combine(linkedFolder, "outside.md"), "---\ntitle: Outside\n---\n\n[Page 1](../source/page1.md)");
             await File.WriteAllTextAsync(Path.Combine(templateFolder, "template.html"), "<html><body>{{ body }}</body></html>");
 
-            var exitCode = await new PagesCommand().InvokeAsync([
-                "--markdown-folder", sourceFolder,
-                "--template", templateFolder,
-                "--output", outputFolder]);
+            var exitCode = await new PagesCommand().ExecuteAsync(
+                sourceFolder,
+                templateFolder,
+                outputFolder,
+                null);
 
             var page1Html = await File.ReadAllTextAsync(Path.Combine(outputFolder, "page1", "index.html"));
             var linkedIndexFiles = Directory.GetFiles(Path.Combine(outputFolder, "_linked"), "index.html", SearchOption.AllDirectories);
@@ -199,10 +199,11 @@ public class BlogCommandMaterializationTests
             await File.WriteAllTextAsync(Path.Combine(sourceFolder, "bad-yaml.md"), "---\ntitle: \"C:\\Projects\\Atlas\"\n---\n\n# Still renders");
             await File.WriteAllTextAsync(Path.Combine(templateFolder, "template.html"), "<html><body>{{ body }}</body></html>");
 
-            var exitCode = await new PagesCommand().InvokeAsync([
-                "--markdown-folder", sourceFolder,
-                "--template", templateFolder,
-                "--output", outputFolder]);
+            var exitCode = await new PagesCommand().ExecuteAsync(
+                sourceFolder,
+                templateFolder,
+                outputFolder,
+                null);
 
             var generatedHtml = await File.ReadAllTextAsync(Path.Combine(outputFolder, "bad-yaml", "index.html"));
 

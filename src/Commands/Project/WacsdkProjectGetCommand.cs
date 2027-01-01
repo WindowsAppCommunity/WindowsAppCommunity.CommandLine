@@ -18,16 +18,15 @@ namespace WindowsAppCommunity.CommandLine.Project
         public WacsdkProjectGetCommand(WacsdkCommandConfig config, Option<string> repoOption)
             : base("get", "Gets projects from a WACSDK repository.")
         {
-            var projectIdOption = new Option<string>(
-                name: "--project-id",
-                description: "The ID of the project to get.")
+            var projectIdOption = new Option<string>("--project-id")
             {
-                IsRequired = true
+                Description = "The ID of the project to get.",
+                Required = true,
             };
 
-            AddOption(repoOption);
-            AddOption(projectIdOption);
-            this.SetHandler(InvokeAsync, repoOption, projectIdOption);
+            this.Options.Add(repoOption);
+            this.Options.Add(projectIdOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(projectIdOption)));
 
             Config = config;
         }

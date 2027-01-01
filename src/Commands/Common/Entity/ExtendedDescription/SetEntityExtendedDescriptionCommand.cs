@@ -15,11 +15,11 @@ public abstract class SetEntityExtendedDescriptionCommand : Command
     public SetEntityExtendedDescriptionCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> valueOption)
         : base("set", $"Sets the extended description for the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(valueOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(valueOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, valueOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(valueOption)));
         this.Config = config;
     }
 

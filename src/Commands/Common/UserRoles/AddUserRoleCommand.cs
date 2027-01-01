@@ -17,14 +17,14 @@ public abstract class AddUserRoleCommand : Command
     public AddUserRoleCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> userIdOption, Option<string> roleIdOption, Option<string> roleNameOption, Option<string> roleDescriptionOption)
         : base("add", $"Adds a user role to the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(userIdOption);
-        AddOption(roleIdOption);
-        AddOption(roleNameOption);
-        AddOption(roleDescriptionOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(userIdOption);
+        this.Options.Add(roleIdOption);
+        this.Options.Add(roleNameOption);
+        this.Options.Add(roleDescriptionOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, userIdOption, roleIdOption, roleNameOption, roleDescriptionOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(userIdOption), x.GetRequiredValue(roleIdOption), x.GetRequiredValue(roleNameOption), x.GetRequiredValue(roleDescriptionOption)));
         this.Config = config;
     }
 

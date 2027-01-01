@@ -15,11 +15,11 @@ public abstract class RemoveImageCommand : Command
     public RemoveImageCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> imageIdOption)
         : base("remove", $"Removes an image from the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(imageIdOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(imageIdOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, imageIdOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(imageIdOption)));
         this.Config = config;
     }
 

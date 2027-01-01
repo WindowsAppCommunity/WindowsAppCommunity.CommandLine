@@ -15,11 +15,11 @@ public abstract class RemovePublisherRoleCommand : Command
     public RemovePublisherRoleCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> publisherRoleIdOption)
         : base("remove", $"Removes a publisher role from the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(publisherRoleIdOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(publisherRoleIdOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, publisherRoleIdOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(publisherRoleIdOption)));
         this.Config = config;
     }
 

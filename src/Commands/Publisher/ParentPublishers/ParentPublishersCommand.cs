@@ -13,8 +13,8 @@ public class ParentPublishersCommand : Command
     public ParentPublishersCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> publisherIdOption, Option<string> roleIdOption, Option<string> roleNameOption, Option<string> roleDescriptionOption)
         : base("parent-publishers", "Manages the parent publishers of the Publisher.")
     {
-        AddCommand(new GetParentPublishersCommand(config, repoOption, idOption));
-        AddCommand(new AddParentPublisherCommand(config, repoOption, idOption, publisherIdOption, roleIdOption, roleNameOption, roleDescriptionOption));
-        AddCommand(new RemoveParentPublisherCommand(config, repoOption, idOption, publisherIdOption));
+        this.Subcommands.Add(new GetParentPublishersCommand(config, repoOption, idOption));
+        this.Subcommands.Add(new AddParentPublisherCommand(config, repoOption, idOption, publisherIdOption, roleIdOption, roleNameOption, roleDescriptionOption));
+        this.Subcommands.Add(new RemoveParentPublisherCommand(config, repoOption, idOption, publisherIdOption));
     }
 }

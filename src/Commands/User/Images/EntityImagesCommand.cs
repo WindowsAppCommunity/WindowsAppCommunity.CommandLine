@@ -13,8 +13,8 @@ public class EntityImagesCommand : Command
     public EntityImagesCommand(WacsdkCommandConfig config, Option<string> repoOption, Option<string> idOption, Option<string> imagePathOption, Option<string?> imageNameOption, Option<string?> optionalImageIdOption, Option<string> requiredImageIdOption)
         : base("images", "Manages the images of the User.")
     {
-        AddCommand(new GetImagesCommand(config, repoOption, idOption));
-        AddCommand(new AddImageCommand(config, repoOption, idOption, imagePathOption, optionalImageIdOption, imageNameOption));
-        AddCommand(new RemoveImageCommand(config, repoOption, idOption, requiredImageIdOption));
+        this.Subcommands.Add(new GetImagesCommand(config, repoOption, idOption));
+        this.Subcommands.Add(new AddImageCommand(config, repoOption, idOption, imagePathOption, optionalImageIdOption, imageNameOption));
+        this.Subcommands.Add(new RemoveImageCommand(config, repoOption, idOption, requiredImageIdOption));
     }
 }

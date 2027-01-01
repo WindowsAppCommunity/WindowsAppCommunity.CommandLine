@@ -20,13 +20,13 @@ public abstract class AddImageCommand : Command
     public AddImageCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> imagePathOption, Option<string?> imageIdOption, Option<string?> imageNameOption)
         : base("add", $"Adds an image to the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(imagePathOption);
-        AddOption(imageIdOption);
-        AddOption(imageNameOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(imagePathOption);
+        this.Options.Add(imageIdOption);
+        this.Options.Add(imageNameOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, imagePathOption, imageIdOption, imageNameOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(imagePathOption), x.GetValue(imageIdOption), x.GetValue(imageNameOption)));
         this.Config = config;
     }
 

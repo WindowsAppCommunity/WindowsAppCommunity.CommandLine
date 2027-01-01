@@ -15,8 +15,8 @@ namespace WindowsAppCommunity.CommandLine.Repo
         public WacsdkRepoDeleteCommand(WacsdkCommandConfig config, Option<string> idOption)
             : base("delete", "Deletes a WACSDK repository.")
         {
-            AddOption(idOption);
-            this.SetHandler(InvokeAsync, idOption);
+            this.Options.Add(idOption);
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(idOption)));
 
             Config = config;
         }

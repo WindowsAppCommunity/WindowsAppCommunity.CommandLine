@@ -15,10 +15,10 @@ public abstract class GetProjectRolesCommands : Command
     public GetProjectRolesCommands(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption)
         : base("get", $"Gets the project roles for the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption)));
         this.Config = config;
     }
 

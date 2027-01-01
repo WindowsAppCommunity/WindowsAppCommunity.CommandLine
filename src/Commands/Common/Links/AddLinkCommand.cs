@@ -16,14 +16,14 @@ public abstract class AddLinkCommand : Command
     public AddLinkCommand(WacsdkCommandConfig config, string entityType, Option<string> repoOption, Option<string> idOption, Option<string> linkIdOption, Option<string> nameOption, Option<string> urlOption, Option<string> descriptionOption)
         : base("add", $"Adds a link to the {entityType}.")
     {
-        AddOption(repoOption);
-        AddOption(idOption);
-        AddOption(linkIdOption);
-        AddOption(nameOption);
-        AddOption(urlOption);
-        AddOption(descriptionOption);
+        this.Options.Add(repoOption);
+        this.Options.Add(idOption);
+        this.Options.Add(linkIdOption);
+        this.Options.Add(nameOption);
+        this.Options.Add(urlOption);
+        this.Options.Add(descriptionOption);
 
-        this.SetHandler(InvokeAsync, repoOption, idOption, linkIdOption, nameOption, urlOption, descriptionOption);
+        this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(idOption), x.GetRequiredValue(linkIdOption), x.GetRequiredValue(nameOption), x.GetRequiredValue(urlOption), x.GetRequiredValue(descriptionOption)));
         this.Config = config;
     }
 

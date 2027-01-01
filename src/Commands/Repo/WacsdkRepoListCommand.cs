@@ -15,7 +15,7 @@ namespace WindowsAppCommunity.CommandLine.Repo
         public WacsdkRepoListCommand(WacsdkCommandConfig config)
             : base("list", "Lists WACSDK repositories.")
         {
-            this.SetHandler(InvokeAsync);
+            this.SetAction(x => InvokeAsync());
             Config = config;
         }
 

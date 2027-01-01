@@ -17,13 +17,13 @@ namespace WindowsAppCommunity.CommandLine.Blog
             : base("blog", "Blog generation commands")
         {
             // Register Post/Page scenario
-            AddCommand(new PageCommand());
+            this.Subcommands.Add(new PageCommand());
             
             // Register Pages scenario
-            AddCommand(new PagesCommand());
+            this.Subcommands.Add(new PagesCommand());
             
             // Future: Register Site scenario
-            // AddCommand(new SiteCommand());
+            // this.Subcommands.Add(new SiteCommand());
         }
     }
 }

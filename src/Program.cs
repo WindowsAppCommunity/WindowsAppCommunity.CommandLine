@@ -74,18 +74,20 @@ var config = new WacsdkCommandConfig
 
 // Entry
 var rootCommand = new RootCommand("Commands for interacting with the Windows App Community SDK.");
-rootCommand.AddCommand(new WacsdkRepoCommands(config));
+rootCommand.Subcommands.Add(new WacsdkRepoCommands(config));
 
 // Determines the Nomad repository used for creating, storing and retrieving WACSDK data.
 // This is a required option for commands that interact with WACSDK data.
-var repoOption = new Option<string>(name: "--repo-id", () => "default", description: "The ID of the WACSDK repository.")
+var repoOption = new Option<string>(name: "--repo-id")
 {
-    IsRequired = true,
+    Description = "The ID of the WACSDK repository.",
+    Required = true,
+    DefaultValueFactory = x => "default"
 };
 
-rootCommand.AddCommand(new WacsdkUserCommands(config, repoOption));
-rootCommand.AddCommand(new WacsdkProjectCommands(config, repoOption));
-rootCommand.AddCommand(new WacsdkPublisherCommands(config, repoOption));
-rootCommand.AddCommand(new WacsdkBlogCommands());
+rootCommand.Subcommands.Add(new WacsdkUserCommands(config, repoOption));
+rootCommand.Subcommands.Add(new WacsdkProjectCommands(config, repoOption));
+rootCommand.Subcommands.Add(new WacsdkPublisherCommands(config, repoOption));
+rootCommand.Subcommands.Add(new WacsdkBlogCommands());
 
-await rootCommand.InvokeAsync(args);
+await rootCommand.Parse(args).InvokeAsync();

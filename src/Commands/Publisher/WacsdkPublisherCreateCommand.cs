@@ -19,31 +19,30 @@ namespace WindowsAppCommunity.CommandLine.Publisher
             : base(name: "create", description: "Creates a new publisher.")
         {
             Config = config;
-            var knownIdOption = new Option<string>(
-                name: "--known-id",
-                () => Guid.NewGuid().ToString(),
-                description: "A known ID of the publisher to create.");
-
-            var nameOption = new Option<string>(
-                name: "--name",
-                description: "The name of the publisher.")
+            var knownIdOption = new Option<string>("--known-id")
             {
-                IsRequired = true
+                DefaultValueFactory = _ => Guid.NewGuid().ToString(),
+                Description = "A known ID of the publisher to create."
             };
 
-            var descriptionOption = new Option<string>(
-                name: "--description",
-                description: "The description of the publisher.")
+            var nameOption = new Option<string>("--name")
             {
-                IsRequired = true
+                Description = "The name of the publisher.",
+                Required = true
             };
 
-            AddOption(nameOption);
-            AddOption(descriptionOption);
-            AddOption(repoOption);
-            AddOption(knownIdOption);
+            var descriptionOption = new Option<string>("--description")
+            {
+                Description = "The description of the publisher.",
+                Required = true
+            };
 
-            this.SetHandler(InvokeAsync, repoOption, knownIdOption, nameOption, descriptionOption);
+            this.Options.Add(nameOption);
+            this.Options.Add(descriptionOption);
+            this.Options.Add(repoOption);
+            this.Options.Add(knownIdOption);
+
+            this.SetAction(x => InvokeAsync(x.GetRequiredValue(repoOption), x.GetRequiredValue(knownIdOption), x.GetRequiredValue(nameOption), x.GetRequiredValue(descriptionOption)));
         }
 
         /// <summary>
